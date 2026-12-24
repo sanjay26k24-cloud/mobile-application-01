@@ -3,7 +3,6 @@
 > **Before pasting:** open your AI chat, **add the agent/model** you want to use, **select it**,
 > then paste the block below. Fill in the five `<...>` lines and send.
 
----
 
 ```text
 Build a mobile application with Flutter.
