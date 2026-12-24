@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7ed52ad] - 2026-12-24 07:59:13 IST
+
+- **Progression**: `a2f1912` --> `7ed52ad`
+- **Old Commit Hash**: `a2f1912`
+- **New Commit Hash**: `7ed52ad`
+- **Timestamp (IST)**: `2026-12-24 07:59:13 IST`
+- **Commit Message**: `feat: migrate commit skill to GitHub Copilot`
+
+### Progression Summary
+Replaced the nested setup/.agents commit skill with the canonical .github/skills/commit skill and helper script.
+Added root Antigravity discovery and rewired opencode.json to load the .github/skills directory.
+Updated AGENTS.md, COMMIT_COMMAND.md and setup README files to reference the new skill paths.
+Reworked PROMPT.md for a React Native, Expo, FastAPI and Supabase development workflow.
+
+### Keylogger Report
+The newest log, 2026-12-24__07-51-14.log, records work in opencode.json and PROMPT.md, matching the staged config and prompt changes.
+It also records control-C and pasted content, consistent with the commit's migration and prompt rewrite.
+The log shows VS Code, browser and Notepad activity, but it does not directly record the skill relocation or documentation edits.
+It does not record the final git commit, so the keylogger report cannot independently verify the commit.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
