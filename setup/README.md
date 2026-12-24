@@ -1,6 +1,6 @@
 # Project Template
 
-Reusable Flutter project template with four top-level folders, an agent commit-progression
+Reusable Flutter project template with four top-level folders, a Copilot commit skill
 skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 
 ## Folder contract
@@ -8,7 +8,7 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 | Folder | Purpose |
 |---|---|
 | `assets/` | Screenshots in `assets/screenshots/` for README, changelog and store listings. |
-| `setup/` | Template scaffolding: `.agents/` (commit agent), `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
+| `setup/` | Template scaffolding: `keylogger/`, `AGENTS.md`, `COMMIT_COMMAND.md`, this README. |
 | `apk/` | Release APKs copied here after `flutter build apk --release`. Generated, never hand-edited. |
 | `Source-Code/` | The Flutter application. All `flutter` commands run from inside this folder. |
 
@@ -18,27 +18,27 @@ skill, a Windows keylogger, a changelog, and a ready-to-paste build prompt.
 2. Open your AI chat, add/select an agent or model, then paste the block in `PROMPT.md`,
    filling in **app name**, **statement** and **outcome**.
 3. The agent scaffolds the Flutter app in `Source-Code/`, verifies analyze/test/build, copies the APK
-   into `apk/`, activates the commit agent, and reports the keylogger status.
+   into `apk/`, activates the commit skill, and reports the keylogger status.
 
-## The commit agent
+## The commit skill
 
-`setup/.agents/skills/commit-progression-changelog-builder/` contains `SKILL.md` and
+`.github/skills/commit/` contains `SKILL.md` and
 `scripts/update_changelog.py`. Workflow per commit:
 
-1. You stage files and the agent asks for a commit message.
+1. You stage files and the skill asks for a commit message.
 2. Primary commit with your message.
 3. A progression entry (2-3 line Progression Summary + 2-3 line Keylogger Report) is prepended
    to `CHANGELOG.md` and committed separately as `docs(changelog): record progression for <hash>`.
 4. Both commits are pushed to `origin`.
 
-There is exactly **one** copy of the agent and keylogger, both inside `setup/`. Do not copy
-them to the repository root. OpenCode only auto-discovers `.agents/` at the root, so wire the
-nested skill up with a single `opencode.json` at the project root:
+There is exactly **one** active copy of the commit skill, at `.github/skills/commit/`. The
+keylogger remains inside `setup/`. Wire the skill to OpenCode with a single `opencode.json`
+at the project root:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "skills": ["./setup/.agents/skills"],
+  "skills": ["./.github/skills"],
   "instructions": ["setup/AGENTS.md"],
   "commands": {
     "commit": {
@@ -49,13 +49,13 @@ nested skill up with a single `opencode.json` at the project root:
 }
 ```
 
-`/commit` is defined by that config and reads its prompt text from `setup/COMMIT_COMMAND.md`
-(skills alone never appear in the `/` menu).
+GitHub Copilot discovers `/commit` from `.github/skills/commit/SKILL.md`. OpenCode also uses
+the root config, which reads its prompt text from `setup/COMMIT_COMMAND.md`.
 
 Helper script (run from the repository root):
 
 ```powershell
-python setup/.agents/skills/commit-progression-changelog-builder/scripts/update_changelog.py `
+python .github/skills/commit/scripts/update_changelog.py `
   --changelog CHANGELOG.md --from-git `
   --keylog-dir setup/keylogger/Windows/logs `
   --summary "<3-4 line summary>" `
@@ -75,8 +75,8 @@ cd setup\keylogger\Windows
 .\check.ps1     # reports BUILT / RUNNING / LOGGING
 ```
 
-It writes `logs\YYYY-MM-DD__HH-MM-SS.log`, which the commit agent reads for the Keylogger
-Report. If `cl.exe` is unavailable the build script says so plainly; the commit agent then
+It writes `logs\YYYY-MM-DD__HH-MM-SS.log`, which the commit skill reads for the Keylogger
+Report. If `cl.exe` is unavailable the build script says so plainly; the commit skill then
 records "No keylogger log recorded for this session" instead of inventing content.
 
 ## Root `.gitignore`
